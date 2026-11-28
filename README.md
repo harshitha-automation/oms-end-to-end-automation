@@ -43,7 +43,7 @@ oms-end-to-end-automation
 │       └── ci.yml
 │
 ├── docs
-│   └── OMS_Test_Strategy_Human_Written.docx
+│   └── OMS_Test_Strategy.docx
 │
 ├── src
 │   ├── main
