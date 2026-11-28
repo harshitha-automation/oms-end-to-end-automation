@@ -1,7 +1,8 @@
-# Compiled class file
+
+# Compiled Java class files
 *.class
 
-# Log file
+# Log files
 *.log
 
 # BlueJ files
@@ -10,7 +11,7 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# Package and archive files
 *.jar
 *.war
 *.nar
@@ -19,6 +20,28 @@
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Java Virtual Machine crash logs
 hs_err_pid*
 replay_pid*
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Maven build output
+target/
+
+# macOS system files
+.DS_Store
+
+# Local H2 database files
+data/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Environment and secrets files
+.env
+.env.*
+!.env.example
