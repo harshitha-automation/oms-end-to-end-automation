@@ -178,3 +178,33 @@ The complete suite of 20 API automation tests has been executed locally.
 
 **Latest verified result:** 20 passed, 0 failed, 0 errors.
 
+---------------------------------------------------------------------------------------------------------------
+
+## AI Testing Thought Process
+
+### 1. How would you test a system where outputs are non-deterministic (AI-based)?
+
+For an AI-based system, I would not expect exactly the same response every time. Instead, I would focus on whether the response is relevant, accurate and within the expected behaviour.
+
+My approach would be:
+
+- Prepare a set of input scenarios covering normal, negative and edge cases.
+- Run the same inputs multiple times to understand variations in the output.
+- Validate responses against expected criteria such as relevance, correctness, completeness and response format.
+- Check how the system handles incorrect, incomplete or unexpected inputs.
+- Include checks for harmful, biased or inappropriate responses.
+- Monitor response quality whenever the model or prompt is changed.
+
+### 2. What challenges do you foresee compared to traditional testing?
+
+Traditional applications generally have predictable outputs, so we can validate them using exact expected results.
+
+AI-based applications are different because the same input can produce different responses. Some challenges I foresee are:
+
+- **Non-deterministic responses:** The output may vary for the same input.
+- **Defining expected results:** It may not be possible to validate every response using exact text comparisons.
+- **Accuracy and reliability:** A response can sound correct but still contain incorrect information.
+- **Bias and hallucinations:** The system may generate misleading, biased or unsupported information.
+- **Model changes:** A new model version or prompt change can affect existing behaviour.
+
+To handle these challenges, I would combine automated checks with human evaluation and regularly monitor the quality and consistency of AI-generated responses.
