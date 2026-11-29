@@ -170,7 +170,7 @@ Workflow configuration:
 
 The detailed test strategy is available here:
 
-`docs/OMS_Test_Strategy_Human_Written.docx`
+`docs/OMS_Test_Strategy.docx`
 
 ## Test Execution Status
 
