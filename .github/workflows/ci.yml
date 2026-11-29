@@ -24,16 +24,10 @@ jobs:
       - name: Run API automation tests
         run: mvn -B clean verify
 
-      - name: Check generated test reports
-        if: always()
-        run: |
-          echo "Checking Maven test reports..."
-          find target -maxdepth 3 -type f -name "*.xml" -o -name "*.txt" || true
-
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: oms-test-reports
-          path: target/surefire-reports/
+          path: target/failsafe-reports/
           if-no-files-found: warn
