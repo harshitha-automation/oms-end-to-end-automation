@@ -47,20 +47,32 @@ oms-end-to-end-automation
 │
 ├── src
 │   ├── main
-│   │   └── java/com/oms
-│   │       ├── controller
-│   │       ├── entity
-│   │       ├── event
-│   │       ├── exception
-│   │       ├── repository
-│   │       └── service
+│   │   ├── java/com/oms
+│   │   │   ├── controller
+│   │   │   ├── entity
+│   │   │   ├── event
+│   │   │   ├── exceptions
+│   │   │   ├── repository
+│   │   │   ├── service
+│   │   │   ├── OmsApplication.java
+│   │   │   ├── Payment.java
+│   │   │   └── PaymentService.java
+│   │   │
+│   │   └── resources
 │   │
 │   └── test
 │       └── java/com/oms
 │           ├── base
+│           │   └── BaseTest.java
 │           ├── clients
+│           │   ├── AuthClient.java
+│           │   ├── OrderClient.java
+│           │   ├── PaymentClient.java
+│           │   └── ProductClient.java
 │           ├── tests
+│           │   └── OrderE2ETest.java
 │           └── utils
+│               └── OrderTestHelper.java
 │
 ├── pom.xml
 └── README.md
@@ -75,7 +87,7 @@ A total of 20 API test scenarios are implemented.
 | P0 | 9 | Critical business flows |
 | P1 | 10 | Negative and validation scenarios |
 | P2 | 1 | Invalid input format |
-| Total | 20 | |
+| **Total** | **20** | |
 
 ### Main Scenarios Covered
 
@@ -116,7 +128,7 @@ Make sure the following are installed:
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/harshitplha-automation/oms-end-to-end-automation.git
+git clone https://github.com/harshitha-automation/oms-end-to-end-automation.git
 ```
 
 ### Open the Project
@@ -143,19 +155,19 @@ BUILD SUCCESS
 
 ## CI/CD Integration
 
-GitHub Actions is configured to execute the automation suite automatically whenever code is pushed to the main branch or a pull request is created against main.
+GitHub Actions is configured to execute the automation suite automatically whenever code is pushed to the `main` branch or a pull request is created against `main`.
 
-The workflow:
+The workflow performs the following steps:
 
 1. Checks out the repository.
 2. Sets up Java 19.
 3. Caches Maven dependencies.
-4. Executes `mvn clean verify`.
-5. Reports whether the build and tests passed or failed.
+4. Executes the automation tests using `mvn clean verify`.
+5. Uploads the generated Maven Failsafe test reports as downloadable GitHub Actions artifacts.
 
-Workflow configuration:
+The workflow helps identify build failures and test failures during continuous integration.
 
-`.github/workflows/ci.yml`
+Workflow configuration: `.github/workflows/ci.yml`
 
 ## Assumptions and Limitations
 
@@ -174,13 +186,26 @@ The detailed test strategy is available here:
 
 ## Test Execution Status
 
-The complete suite of 20 API automation tests has been executed locally.
+The complete suite of 20 API automation tests was successfully executed both locally and through GitHub Actions.
 
-**Latest verified result:** 20 passed, 0 failed, 0 errors.
+**Latest verified execution results:**
+
+| Metric | Result |
+|---|---:|
+| Total tests | 20 |
+| Passed | 20 |
+| Failed | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Build Status | SUCCESS |
+
+The Maven Failsafe plugin generates the test execution reports, which are uploaded as downloadable artifacts through GitHub Actions.
 
 ---------------------------------------------------------------------------------------------------------------
 
 ## AI Testing Thought Process
+
+The following section describes my conceptual approach to testing AI-based applications. AI functionality is not implemented in this OMS assessment.
 
 ### 1. How would you test a system where outputs are non-deterministic (AI-based)?
 
